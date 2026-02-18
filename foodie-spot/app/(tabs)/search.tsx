@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { router } from "expo-router";
 
 import { RestaurantCard } from "@/components/restaurant-card";
 import { Colors } from "@/constants/theme";
@@ -46,28 +47,46 @@ export default function SearchScreen() {
                 </TouchableOpacity>
             </View>
 
-            {
-                showFilters && (
-                    <View style={styles.filters}>
-                        <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-                            {['Burger', 'Pizza', 'Sushi', 'Healthy', 'Desserts'].map((cuisine) => (
-                                <TouchableOpacity key={cuisine} style={styles.filterChip}
-                                    onPress={() => setFilters({ ...filters, cuisine: filters.cuisine ? undefined : cuisine })}>
-                                    <Text style={[styles.filterChipText, filters.cuisine === cuisine && styles.filterChipTextActive]}>{cuisine}</Text>
-                                </TouchableOpacity>
-                            ))}
-                        </ScrollView>
-                    </View>
-                )
-            }
+            {showFilters && (
+                <View style={styles.filters}>
+                    <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                        {['Burger', 'Pizza', 'Sushi', 'Healthy', 'Desserts'].map((cuisine) => (
+                            <TouchableOpacity
+                                key={cuisine}
+                                style={[
+                                    styles.filterChip,
+                                    filters.cuisine === cuisine && styles.filterChipActive,
+                                ]}
+                                onPress={() =>
+                                    setFilters({
+                                        ...filters,
+                                        cuisine: filters.cuisine === cuisine ? undefined : cuisine,
+                                    })
+                                }>
+                                <Text
+                                    style={[
+                                        styles.filterChipText,
+                                        filters.cuisine === cuisine && styles.filterChipTextActive,
+                                    ]}>
+                                    {cuisine}
+                                </Text>
+                            </TouchableOpacity>
+                        ))}
+                    </ScrollView>
+                </View>
+            )}
 
             <ScrollView style={styles.content}>
                 <Text style={styles.resultsText}>
-
-                    {restaurants.length} {restaurants.length > 1 ? 'restaurants' : 'restaurant'} trouvés
+                    {restaurants.length}{' '}
+                    {restaurants.length > 1 ? 'restaurants' : 'restaurant'} trouvés
                 </Text>
                 {restaurants.map((restaurant) => (
-                    <RestaurantCard key={restaurant.id} restaurant={restaurant} onPress={() => router.push(`/restaurant/${restaurant.id}`)} />
+                    <RestaurantCard
+                        key={restaurant.id}
+                        restaurant={restaurant}
+                        onPress={() => router.push(`/restaurant/${restaurant.id}`)}
+                    />
                 ))}
             </ScrollView>
         </SafeAreaView>
@@ -116,6 +135,9 @@ const styles = StyleSheet.create({
         borderRadius: 20,
         backgroundColor: '#f5f5f5',
         marginRight: 8,
+    },
+    filterChipActive: {
+        backgroundColor: '#FF6B35',
     },
     filterChipText: {
         fontSize: 14,
